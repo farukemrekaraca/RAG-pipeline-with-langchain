@@ -1,0 +1,39 @@
+services:
+  db:
+    image: ankane/pgvector:latest
+    container_name: rag_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: langchain_rag
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  rag_api:
+    build: .
+    container_name: rag_flask
+    restart: always
+    depends_on:
+      - db
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER}
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+      OLLAMA_HOST: ${OLLAMA_HOST}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      EMBED_PROVIDER: ${EMBED_PROVIDER}
+      EMBED_MODEL: ${EMBED_MODEL}
+      OPENAI_EMBED_MODEL: ${OPENAI_EMBED_MODEL}
+      DB_CONN: ${DB_CONN}
+    ports:
+      - "5050:5000"
+    volumes:
+      - .:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgdata:

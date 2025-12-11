@@ -1,0 +1,9 @@
+flask
+langchain
+langchain-ollama
+langchain-openai
+langchain-community
+psycopg2-binary
+pgvector
+pypdf
+bs4

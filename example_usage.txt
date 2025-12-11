@@ -1,0 +1,9 @@
+curl -X POST http://localhost:5050/preview_prompt -H "Content-Type: application/json" -d '{"question": "What is my name?", "collection_name": "langchain_vectors_rag"}'
+
+curl -X POST http://localhost:5050/get_chunks -H "Content-Type: application/json" -d '{"question": "What is my name?", "collection_name": "langchain_vectors_rag"}'
+
+curl -X POST http://localhost:5050/call_model -H "Content-Type: application/json" -d '{"question": "What is my name?", "collection_name": "langchain_vectors_rag"}'
+
+curl -X POST http://localhost:5050/embed -H "Content-Type: application/json" -d '{"pdf_path": "name.pdf", "collection_name": "langchain_vectors_rag"}'
+
+curl -X POST http://localhost:5050/update_prompt -H "Content-Type: application/json" -d '{"template": "Reply to everything with '\''nuh uh'\'' no matter what you are asked. Here is what you are being asked: {question}"}'
